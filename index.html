@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#264c3c"><meta name="description" content="Your personal Pokémon LeafGreen field journal. Track every area, catch, item and evolution with original GBA sprites.">
+<title>LeafGreen · Field Journal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23264c3c'/%3E%3Cpath d='M8 24C5 10 13 5 26 6c0 12-6 19-16 17L22 10' fill='%23b9d88a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script defer src="data/game.js"></script><script defer src="data/supplement.js"></script><script defer src="data/sprites.js"></script><script defer src="data/guide.js"></script><script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="sidebar">
+<a class="brand" href="#walkthrough"><span class="brand-icon">❧</span><span>LeafGreen<small>A HyeAiden field journal</small></span></a>
+<div class="edition">KANTO REGION <span>GBA · 2004</span></div>
+<nav class="primary" aria-label="Main navigation">
+<a href="#walkthrough" data-nav="walkthrough"><span>▤</span>Walkthrough</a>
+<a href="#pokemon" data-nav="pokemon"><span>◉</span>Pokémon</a>
+<a href="#summary" data-nav="summary"><span>⚑</span>Area summary <b id="revisit-count">0</b></a>
+</nav>
+<div class="sidebar-progress"><div><span>YOUR COLLECTION</span><b id="caught-count">0 / 151</b></div><progress id="caught-progress" max="151" value="0"></progress><small>One catch. Every page updated.</small></div>
+<div class="journey-heading">THE JOURNEY <button id="kit-toggle" title="Open journey kit">⚙ Journey kit</button></div>
+<input id="area-search" class="area-search" type="search" placeholder="Find an area…" aria-label="Find an area">
+<nav id="area-list" class="area-list" aria-label="Walkthrough areas"></nav>
+<div class="sidebar-foot"><span class="save-light"></span><span id="save-state">Saved on this browser</span><button id="backup-open" aria-label="Open backup tools">↗</button></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button><div id="breadcrumb">FIELD JOURNAL <span>/ Walkthrough</span></div><div class="top-actions"><span class="version-chip">LEAFGREEN VERSION</span><button id="backup-button" class="quiet">Backup ↗</button></div></header>
+<main id="main" tabindex="-1"></main>
+<footer>Made for the journey, by <a href="https://hyeaiden.com" target="_blank" rel="noreferrer">HyeAiden</a>.<button id="sources-open">Sources & notices</button></footer>
+</div>
+<dialog id="kit-dialog"><form method="dialog"><button class="close" aria-label="Close journey kit">×</button></form><span class="eyebrow">PREPARE FOR WHAT’S NEXT</span><h2>Your journey kit</h2><p>Check the abilities and story unlocks you can currently use. Your revisit list updates automatically. HMs also need their matching badge.</p><label class="field-label" for="starter">Your starter</label><select id="starter"><option value="BULBASAUR">Bulbasaur</option><option value="CHARMANDER">Charmander</option><option value="SQUIRTLE">Squirtle</option></select><div id="capabilities"></div></dialog>
+<dialog id="backup-dialog"><form method="dialog"><button class="close" aria-label="Close backup tools">×</button></form><span class="eyebrow">KEEP YOUR JOURNEY SAFE</span><h2>Your save, with you.</h2><p>Your progress lives in this browser. Export a backup before changing devices, clearing browser data, or moving from the preview to the live site.</p><button id="export-button" class="button">↓ Export progress</button><label class="button secondary import-label">↑ Import progress<input type="file" id="import-file" accept="application/json,.json"></label><p id="backup-message" role="status"></p></dialog>
+<dialog id="sources-dialog"><form method="dialog"><button class="close" aria-label="Close sources">×</button></form><span class="eyebrow">THE SMALL PRINT</span><h2>Sources & notices</h2><p>An independent fan-made tracker for the original, unmodified English Pokémon LeafGreen.</p><p>Encounter slots, map objects, hidden items, trainer parties, learnsets and evolutions are derived from <a href="https://github.com/pret/pokefirered" target="_blank" rel="noreferrer">pret/pokefirered</a>. Original FireRed/LeafGreen sprites are bundled from <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noreferrer">PokeAPI/sprites</a>. Pokémon and related artwork belong to Nintendo, Game Freak and Creatures.</p><p>Walkthrough instructions are original summaries. Tile coordinates refer to game map tiles. Event islands require historical event tickets. Trading, alternate starters and fossil choices can limit what one save can obtain. Altering Cave shows its ordinary Zubat encounter.</p><p>Level 1 moves may require the Move Reminder. National Dex evolutions need the National Pokédex in FRLG. Day/night friendship evolutions require trading to Ruby, Sapphire or Emerald; LeafGreen has no time-of-day evolution system.</p><p>This tracker stores progress locally and sends no tracker data to a server.</p><small id="source-revision"></small></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
